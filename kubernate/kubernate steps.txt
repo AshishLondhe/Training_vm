@@ -1,0 +1,8 @@
+docker login
+docker images
+docker build -t hellok8:first-image . ->this image should avialble in deplopyment.yaml
+docker run  hellok8:first-image
+kubectl apply -f deployment.yaml
+kubectl get pods
+kubectl apply -f deployment.yaml
+kubectl logs k8-app-794c474577-d8l7g

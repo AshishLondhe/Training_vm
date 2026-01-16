@@ -1,0 +1,71 @@
+Field                 | Type                                                                              | Null | Key | Default | Extra |
++-----------------------+-----------------------------------------------------------------------------------+------+-----+---------+-------+
+| id                    | bigint                                                                            | NO   | PRI | NULL    |       |
+| barcode               | varchar(255)                                                                      | YES  |     | NULL    |       |
+| brand_id              | bigint                                                                            | YES  |     | NULL    |       |
+| category_id           | bigint                                                                            | YES  |     | NULL    |       |
+| created_at            | datetime(6)                                                                       | YES  |     | NULL    |       |
+| description           | text                                                                              | YES  |     | NULL    |       |
+| dosageForm            | enum('CAPSULE','CREAM','DROPS','INHALER','INJECTION','OINTMENT','SYRUP','TABLET') | NO   |     | NULL    |       |
+| gtin                  | varchar(255)                                                                      | YES  |     | NULL    |       |
+| image_url             | varchar(255)                                                                      | YES  |     | NULL    |       |
+| is_active             | bit(1)                                                                            | YES  |     | NULL    |       |
+| name                  | varchar(255)                                                                      | NO   |     | NULL    |       |
+| pack_size             | varchar(255)                                                                      | YES  |     | NULL    |       |
+| prescription_required | bit(1)                                                                            | YES  |     | NULL    |       |
+| sku                   | varchar(255)                                                                      | NO   | UNI | NULL    |       |
+| strength              | varchar(255)                                                                      | YES  |     | NULL    |       |
+| updated_at            | datetime(6)                                                                       | YES  |     | NULL    |       |
++-----------------------+-----------------------------------------------------------------------------------+------+-----+---------+-------+
+16 rows in set (0.00 sec)
+
+
+mysql> desc product_images;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| id         | bigint       | NO   | PRI | NULL    |       |
+| alt_text   | varchar(255) | YES  |     | NULL    |       |
+| created_at | datetime(6)  | YES  |     | NULL    |       |
+| is_primary | bit(1)       | YES  |     | NULL    |       |
+| sort_order | int          | YES  |     | NULL    |       |
+| url        | varchar(255) | NO   |     | NULL    |       |
+| product_id | bigint       | NO   | MUL | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>
+
+
+mysql> desc categories;
++-------------+--------------+------+-----+---------+-------+
+| Field       | Type         | Null | Key | Default | Extra |
++-------------+--------------+------+-----+---------+-------+
+| id          | bigint       | NO   | PRI | NULL    |       |
+| created_at  | datetime(6)  | YES  |     | NULL    |       |
+| description | text         | YES  |     | NULL    |       |
+| is_active   | bit(1)       | YES  |     | NULL    |       |
+| name        | varchar(255) | NO   |     | NULL    |       |
+| parent_id   | bigint       | YES  |     | NULL    |       |
+| slug        | varchar(255) | NO   | UNI | NULL    |       |
+| updated_at  | datetime(6)  | YES  |     | NULL    |       |
++-------------+--------------+------+-----+---------+-------+
+8 rows in set (0.00 sec)
+
+
+
+mysql> desc brands;
++-------------------+--------------+------+-----+---------+-------+
+| Field             | Type         | Null | Key | Default | Extra |
++-------------------+--------------+------+-----+---------+-------+
+| id                | bigint       | NO   | PRI | NULL    |       |
+| created_at        | datetime(6)  | YES  |     | NULL    |       |
+| is_active         | bit(1)       | YES  |     | NULL    |       |
+| logo_url          | varchar(255) | YES  |     | NULL    |       |
+| manufacturer_name | varchar(255) | YES  |     | NULL    |       |
+| name              | varchar(255) | NO   | UNI | NULL    |       |
+| updated_at        | datetime(6)  | YES  |     | NULL    |       |
++-------------------+--------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql>
